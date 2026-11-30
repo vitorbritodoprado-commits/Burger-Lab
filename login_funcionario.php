@@ -28,7 +28,7 @@
                 <label for="senha">Senha</label>
                 <input type="password" id="seha" name="senha" placeholder="Digite sua senha" required>
             </div>
-            <a href="cardapio.php" class="botao-link">Entrar</a>
+            <a href="cardapio_funcionario.php" class="botao-link">Entrar</a>
 
             <div class="nav-links">
         </form>
