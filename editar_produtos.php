@@ -39,8 +39,8 @@ if (!$produto) {
 
         <h1>Produto</h1>
 
-        <form action="atualizar_produtos.php" method="POST" enctype="multipart/form-data">
-
+       <form action="fazer_pedido.php" method="POST">
+        
             <input type="hidden" name="id" value="<?= $produto['id'] ?>">
 
             <label>Nome do produto</label>
@@ -60,7 +60,7 @@ if (!$produto) {
                 Pedir
             </button>
 
-            <a href="cardapio_funcionario.php" class="voltar">
+            <a href="cardapio_cliente.php" class="voltar">
                 Voltar ao cardápio
             </a>
 

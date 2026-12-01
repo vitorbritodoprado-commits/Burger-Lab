@@ -37,7 +37,9 @@ $produtos = $resultado->fetch_all(MYSQLI_ASSOC);
     <main class="container">
 
         <h2>Conheça nossos produtos</h2>
-
+        <?php if (($_GET['pedido'] ?? '') === 'ok'): ?>
+            <p>Pedido realizado com sucesso!</p>
+        <?php endif; ?>
         <div class="produtos">
 
             <?php foreach ($produtos as $produto): ?>
@@ -69,9 +71,6 @@ $produtos = $resultado->fetch_all(MYSQLI_ASSOC);
                             </h3>
                         </span>
 
-                        <div class="acoes">
-                            <a href="editar_produtos.php?id=<?= (int) $produto['id'] ?>" class="btn-editar">Pedir</a>
-                        </div>
                         <div class="acoes">
                             <a href="editar_produto_funcionario.php?id=<?= (int) $produto['id'] ?>"
                                 class="btn-editar">Editar</a>
