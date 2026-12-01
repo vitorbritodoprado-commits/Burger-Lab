@@ -1,23 +1,24 @@
 <?php
+// Incluído no topo das páginas restritas.
+// A página define $tipoExigido ('cliente' ou 'funcionario') ANTES do require.
 
-// Arquivo incluido nas páginas restritas dp sistema.
-// Garante que apenas usuários logados possam acessar o conteúdo
-
-// Inicia a sessão do usuários (ou retoma uma sessão já existente)
 session_start();
-
-// Cabeçálhos HTTP que impedem o navegador de guardar a página em cache
 
 header("Cache-control: no-cache, no-store, must-revalidate");
 header("Pragma: no-cache");
 header("Expires: 0");
 
-// Verifica se a variável de sessão 'nome' existe
-// Se não existir, o usuário não está logado.
+$paginasLogin = [
+    'cliente'     => 'login_cliente.php',
+    'funcionario' => 'login_funcionario.php',
+];
 
-if (!isset($_SESSION['nome'])) {
-    // header() redireciona o navegador para outra página
-    header("Location: login.php");
-    // exit() encerra o script para garantir que nada mais seja executado
+if (!isset($tipoExigido) || !isset($paginasLogin[$tipoExigido])) {
+    $tipoExigido = 'cliente'; // padrão caso a página esqueça de definir
+}
+
+// Não está logado, ou está logado como outro tipo de usuário
+if (!isset($_SESSION['nome']) || ($_SESSION['tipo'] ?? '') !== $tipoExigido) {
+    header("Location: " . $paginasLogin[$tipoExigido]);
     exit();
 }

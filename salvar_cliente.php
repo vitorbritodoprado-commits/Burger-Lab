@@ -1,55 +1,40 @@
 <?php
-// salvar_usuario.php
-// Recebe os dados do formulario de cadastro e salva o usuário no banco.
+// Recebe os dados do cadastro de cliente e salva no banco.
+require_once "conexao.php";
 
-//Conceitos: POST, password_hash, MySQL, INSERT, verificação de E-mail duplicado.
-
-// Inclui o arquivo de conexão om o banco de dados.
-include("conexao.php");
-
-// Recebe os dados enviados pelo formulário via method POST.
-$nome = $_POST['nome'];
-$email = $_POST['email'];
-$senha = $_POST['senha'];
-
-//============================================================
-// VERIFICAÇÃO DE EMAIL DUPLICADO
-// Antes de cadastrar, verifica se o email já existe no banco
-//============================================================
-
-// Monta a consulta SQL (SELECT) para buscar o email
-$sqlVerificar = "SELECT id FROM cliente WHERE email = '$email'";
-
-
-// Executa a consulta no MySQL
-$resultadoVerificar = mysqli_query($conexao, $sqlVerificar);
-
-// Validação: mysqli_num_rows() conta quantos registros foram encontrados.
-
-if (mysqli_num_rows($resultadoVerificar) > 0) {
-    // Se o email já existe, redireciona de volta ao cadastro com mensagem de erro
-    header("Location: cadastro.php?erro=email");
+if ($_SERVER["REQUEST_METHOD"] !== "POST") {
+    header("Location: cadastro_cliente.php");
     exit();
 }
 
-//=====================================================
-// CRIPTOGRAFIA DA SENHA
-// Nunca armazenamos a senha em texto puro no banco
-//=====================================================
-// password_hash() gera um hash seguro da senha
-// PASSWORD_DEFAULT usa um algoritmo bcrypt (padrão PHP)
+$nome = trim($_POST['nome'] ?? '');
+$email = trim($_POST['email'] ?? '');
+$senha = $_POST['senha'] ?? '';
+
+if ($nome === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || $senha === '') {
+    die("Preencha os campos corretamente.");
+}
+
+// Verifica se o email já existe
+$stmt = $conexao->prepare("SELECT id FROM cliente WHERE email = ?");
+$stmt->bind_param("s", $email);
+$stmt->execute();
+$stmt->store_result();
+
+if ($stmt->num_rows > 0) {
+    header("Location: cadastro_cliente.php?erro=email");
+    exit();
+}
+
+// Nunca guardamos a senha em texto puro
 $senhaCriptografada = password_hash($senha, PASSWORD_DEFAULT);
 
-//======================================================
-// INSERÇÃO DO BANCO (CREATE DO CRUD)
-//======================================================
+$stmt = $conexao->prepare("INSERT INTO cliente (nome, email, senha) VALUES (?, ?, ?)");
+$stmt->bind_param("sss", $nome, $email, $senhaCriptografada);
 
-$sql = "INSERT INTO usuario (nome, email, senha) VALUES
-('$nome', '$email', '$senhaCriptografada')";
+if (!$stmt->execute()) {
+    die("Erro ao cadastrar: " . $stmt->error);
+}
 
-// Executa o INSERT no banco de dados
-mysqli_query($conexao, $sql);
-
-// Redireciona o usuário para a página de login após um cadastro bem-sucedido.
-header("Location: login.php");
+header("Location: login_cliente.php");
 exit();

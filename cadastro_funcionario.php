@@ -19,7 +19,7 @@
         }
         ?>
 
-        <form action="salvar_usuario.php" method="POST">
+        <form action="salvar_funcionario.php" method="POST">
             <div class="form-group">
                 <label for="nome">Nome</label>
                 <input type="text" id="nome" name="nome" placeholder="Digite seu nome" required>
@@ -30,7 +30,7 @@
             </div>
             <div class="form-group">
                 <label for="telefone">Telefone</label>
-                <input type="number" id="telefone" name="telefone" placeholder="Digite seu telefone" required>
+                <input type="text" id="telefone" name="telefone" placeholder="Digite seu telefone" required>
             </div>
             <div class="form-group">
                 <label for="senha">Senha</label>
@@ -43,10 +43,10 @@
             </div>
             <div class="form-group">
                 <label for="nascimento">Data de nascimento</label>
-                <input type="date" id="data" name="data" placeholder="Digite sua data de nascimento" required>
+                <input type="date" id="nascimento" name="nascimento" required>
             </div>
 
-         <a href="login_funcionario.php" class="botao-link">Cadastrar</a>
+            <button type="submit" class="botao-link">Cadastrar</button>
         </form>
         <div class="nav-links">
             <p>Já tem conta? <a href="login_funcionario.php"> Fazer login</a></p>

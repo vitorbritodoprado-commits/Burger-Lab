@@ -2,22 +2,22 @@
 session_start();
 include("conexao.php");
 
-$email = $_POST['email'];
-$senha = $_POST['senha'];
+$email = $_POST['email'] ?? '';
+$senha = $_POST['senha'] ?? '';
 
-$sql = "SELECT * FROM cliente WHERE email = '$email'";
-
-$resultado = mysqli_query($conexao, $sql);
-
-$usuario = mysqli_fetch_assoc($resultado);
+$stmt = $conexao->prepare("SELECT * FROM cliente WHERE email = ?");
+$stmt->bind_param("s", $email);
+$stmt->execute();
+$usuario = $stmt->get_result()->fetch_assoc();
 
 if ($usuario && password_verify($senha, $usuario['senha'])) {
-
+    session_regenerate_id(true);
     $_SESSION['nome'] = $usuario['nome'];
+    $_SESSION['tipo'] = 'cliente';
 
-    header("Location: cadastro_cliente.php");
-    exit();
-} else {
-    header("Location: login.php?erro=login");
+    header("Location: cardapio_cliente.php");
     exit();
 }
+
+header("Location: login_cliente.php?erro=login");
+exit();

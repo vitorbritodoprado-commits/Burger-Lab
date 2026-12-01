@@ -1,5 +1,8 @@
 <?php
+$tipoExigido = 'cliente';
+require_once "verificar_sessao.php";
 require_once "conexao.php";
+
 require_once "imagem_produto.php";
 
 $sql = "SELECT * FROM produtos ORDER BY id DESC";

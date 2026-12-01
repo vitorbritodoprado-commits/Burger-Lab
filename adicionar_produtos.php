@@ -1,3 +1,7 @@
+<?php
+$tipoExigido = 'funcionario';
+require_once "verificar_sessao.php";
+?>
 <!DOCTYPE html>
 <html lang="pt-br">
 

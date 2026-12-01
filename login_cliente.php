@@ -19,22 +19,21 @@
             Verifique email e senha.</div>';
         }
         ?>
-        <form action="autenticar.php" method="POST">
+        <form action="autenticar_cliente.php" method="POST">
             <div class="form-group">
                 <label for="email">Email</label>
                 <input type="email" id="email" name="email" placeholder="Digite seu email" required>
             </div>
             <div class="form-group">
                 <label for="senha">Senha</label>
-                <input type="password" id="seha" name="senha" placeholder="Digite sua senha" required>
+                <input type="password" id="senha" name="senha" placeholder="Digite sua senha" required>
             </div>
-            <a href="cardapio_cliente.php" class="botao-link"> Entrar</a>
-
-            <div class="nav-links">
+            <button type="submit" class="botao-link">Entrar</button>
         </form>
         <div class="nav-links">
             <p>Não tem uma conta? <a href="cadastro_cliente.php">Cadastrar-se</a></p>
         </div>
+    </div>
 
 </body>
 

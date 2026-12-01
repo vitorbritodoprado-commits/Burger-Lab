@@ -153,6 +153,9 @@ body {
 .btn-editar {
     background: #5a2e1a;
 }
+.btn-excluir {
+    background: #b3261e;
+}
 
 
 /* Formulários */

@@ -1,5 +1,8 @@
 <?php
+$tipoExigido = 'cliente';
+require_once "verificar_sessao.php";
 require_once "conexao.php";
+
 
 $id = filter_input(INPUT_GET, "id", FILTER_VALIDATE_INT);
 

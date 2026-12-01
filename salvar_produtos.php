@@ -1,5 +1,9 @@
 <?php
+$tipoExigido = 'funcionario';
+require_once "verificar_sessao.php";
 require_once "conexao.php";
+
+
 
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     header("Location: adicionar_produtos.php");

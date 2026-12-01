@@ -19,7 +19,7 @@
         }
         ?>
 
-        <form action="salvar_usuario.php" method="POST">
+        <form action="salvar_cliente.php" method="POST">
             <div class="form-group">
                 <label for="nome">Nome</label>
                 <input type="text" id="nome" name="nome" placeholder="Digite seu nome" required>
@@ -31,8 +31,9 @@
             <div class="form-group">
                 <label for="senha">Senha</label>
                 <input type="password" id="senha" name="senha" placeholder="Digite seu senha" required>
+            </div>
 
-                <a href="login_cliente.php" class="botao-link">Cadastrar</a>
+            <button type="submit" class="botao-link">Cadastrar</button>
         </form>
         <div class="nav-links">
             <p>Já tem conta? <a href="login_cliente.php"> Fazer login</a></p>

@@ -1,8 +1,12 @@
 <?php
+$tipoExigido = 'funcionario';
+require_once "verificar_sessao.php";
 require_once "conexao.php";
 
+
+
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
-    header("Location: cardapio.php");
+    header("Location: cardapio_funcionario.php");
     exit;
 }
 
@@ -110,7 +114,7 @@ if ($stmt->execute()) {
         }
     }
 
-    header("Location: cardapio.php");
+   header("Location: cardapio_funcionario.php");
     exit;
 }
 

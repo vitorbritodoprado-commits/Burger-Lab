@@ -1,5 +1,8 @@
 <?php
+$tipoExigido = 'funcionario';
+require_once "verificar_sessao.php";
 require_once "conexao.php";
+
 require_once "imagem_produto.php";
 
 $sql = "SELECT * FROM produtos ORDER BY id DESC";
@@ -68,6 +71,16 @@ $produtos = $resultado->fetch_all(MYSQLI_ASSOC);
 
                         <div class="acoes">
                             <a href="editar_produtos.php?id=<?= (int) $produto['id'] ?>" class="btn-editar">Pedir</a>
+                        </div>
+                        <div class="acoes">
+                            <a href="editar_produto_funcionario.php?id=<?= (int) $produto['id'] ?>"
+                                class="btn-editar">Editar</a>
+
+                            <form action="excluir_produtos.php" method="POST"
+                                onsubmit="return confirm('Tem certeza que deseja excluir este produto?');">
+                                <input type="hidden" name="id" value="<?= (int) $produto['id'] ?>">
+                                <button type="submit" class="btn-excluir">Excluir</button>
+                            </form>
                         </div>
                     </div>
                 </div>

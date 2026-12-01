@@ -7,7 +7,8 @@
 /* Corpo da página: fundo suave e fonte legível para sala de aula */
 body {
     font-family: Arial, Helvetica, sans-serif;
-    background-image: url("Hamburgueria-decorada-em-clima-texano.-Na-revista-digital-sobre-decoracao-Conexao-Decor.-04-scaled.jpg");
+    background: linear-gradient(rgba(0,0,0.5), rgba(0, 0, 0, 0.5)),
+    url("Hamburgueria-decorada-em-clima-texano.-Na-revista-digital-sobre-decoracao-Conexao-Decor.-04-scaled.jpg") center / cover no-repeat;
     background-size: 100%;
     align-items: center;
     background-repeat: no-repeat;
