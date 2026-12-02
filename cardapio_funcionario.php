@@ -36,7 +36,7 @@ $produtos = $resultado->fetch_all(MYSQLI_ASSOC);
 
     <main class="container">
 
-        <h2>Conheça nossos produtos</h2>
+        <h2>Produtos</h2>
         <?php if (($_GET['pedido'] ?? '') === 'ok'): ?>
             <p>Pedido realizado com sucesso!</p>
         <?php endif; ?>
